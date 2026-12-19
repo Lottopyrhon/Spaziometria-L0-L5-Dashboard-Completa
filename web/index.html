@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaziometria L0 → L5</title>
+<meta name="description" content="Spaziometria L0→L5: dashboard completa che gira interamente nel browser.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gradio/lite@5.45.0/dist/lite.css">
+<script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/@gradio/lite@5.45.0/dist/lite.js"></script>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif}
+  #nota{background:#1b1b2f;color:#eee;padding:10px 16px;font-size:14px;line-height:1.4}
+  #nota b{color:#f5c030}
+</style>
+</head>
+<body>
+<div id="nota">
+  <b>Spaziometria L0 → L5</b> · l'app gira interamente nel tuo browser (nessun server).
+  Il primo caricamento scarica Python e le librerie scientifiche e può richiedere
+  <b>30–60 secondi</b>; le sezioni di calcolo pesante sono più lente che su un server.
+</div>
+
+<gradio-lite>
+  <gradio-file name="app.py" entrypoint url="./app.py"></gradio-file>
+  <gradio-file name="engine.py" url="./engine.py"></gradio-file>
+  <gradio-file name="predittore.py" url="./predittore.py"></gradio-file>
+  <gradio-file name="PredittoreRAMCO.py" url="./PredittoreRAMCO.py"></gradio-file>
+  <gradio-file name="algoritmica.py" url="./algoritmica.py"></gradio-file>
+  <gradio-file name="posizioni.py" url="./posizioni.py"></gradio-file>
+  <gradio-file name="spie.py" url="./spie.py"></gradio-file>
+  <gradio-file name="vs.py" url="./vs.py"></gradio-file>
+  <gradio-requirements>
+numpy
+pandas
+scipy
+plotly
+requests
+pyodide-http
+  </gradio-requirements>
+</gradio-lite>
+</body>
+</html>
