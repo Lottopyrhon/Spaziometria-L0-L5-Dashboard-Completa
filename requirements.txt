@@ -1,0 +1,7 @@
+gradio
+spaces
+requests
+numpy
+pandas
+plotly>=5.0
+scipy
