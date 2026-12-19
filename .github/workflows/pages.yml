@@ -21,6 +21,14 @@ jobs:
           cp web/index.html _site/
           touch _site/.nojekyll
           cp app.py engine.py predittore.py PredittoreRAMCO.py algoritmica.py posizioni.py spie.py vs.py _site/
+      - name: Scarica e correggi Gradio-Lite
+        run: |
+          npm pack @gradio/lite@5.45.0 --silent
+          tar xzf gradio-lite-5.45.0.tgz
+          mkdir -p _site/lite
+          cp -r package/dist/lite.js package/dist/lite.css package/dist/assets _site/lite/
+          find _site/lite -name "*.map" -delete
+          python3 scripts/patch_lite.py _site/lite/assets
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
