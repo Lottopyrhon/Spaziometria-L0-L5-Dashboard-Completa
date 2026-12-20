@@ -7,6 +7,14 @@ if _sys.platform == "emscripten":
         pyodide_http.patch_all()
     except Exception as _e:
         print("pyodide_http non disponibile:", _e)
+    # Gradio-Lite aggiunge la cartella dell'app a sys.path solo mentre lo script gira:
+    # i moduli importati piu' tardi dentro le funzioni non si troverebbero. Li carichiamo subito.
+    for _m in ("algoritmica", "posizioni", "spie", "vs"):
+        try:
+            __import__(_m)
+        except Exception as _e:
+            print("import anticipato fallito:", _m, _e)
+		
 import html as _html
 import os
 import traceback
