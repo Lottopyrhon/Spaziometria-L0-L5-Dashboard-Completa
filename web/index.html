@@ -38,5 +38,12 @@ requests
 pyodide-http
   </gradio-requirements>
 </gradio-lite>
+<script>
+  // Il worker di Gradio-Lite risolve gli URL relativi rispetto a se stesso (lite/assets/):
+  // li rendiamo assoluti rispetto alla pagina prima che Lite parta.
+  document.querySelectorAll('gradio-file[url]').forEach(function (e) {
+    e.setAttribute('url', new URL(e.getAttribute('url'), document.baseURI).href);
+  });
+</script>
 </body>
 </html>
