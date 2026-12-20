@@ -8,7 +8,7 @@ Uso: python3 scripts/patch_lite.py <cartella assets di lite>
 """
 import glob, json, sys
 
-PINS = ["filelock==4.7.0", "tenacity==9.1.2", "plotly==5.24.1", "typing-inspection==0.4.5", "annotated-doc==0.0.7", "anyio==4.16.0", "starlette==0.52.1", "fastapi==0.163.2", "huggingface_hub==0.36.2", "pydub==0.25.1", "groovy==0.1.2", "aiofiles==24.1.0", "tomlkit==0.13.3", "safehttpx==0.1.9", "semantic-version==2.10.0", "python-multipart==0.0.37", "websockets==15.0.1"]
+PINS = ["typing-extensions==4.16.0", "filelock==4.7.0", "tenacity==9.1.2", "plotly==5.24.1", "typing-inspection==0.4.5", "annotated-doc==0.0.7", "anyio==4.16.0", "starlette==0.52.1", "fastapi==0.163.2", "huggingface_hub==0.36.2", "pydub==0.25.1", "groovy==0.1.2", "aiofiles==24.1.0", "tomlkit==0.13.3", "safehttpx==0.1.9", "semantic-version==2.10.0", "python-multipart==0.0.37", "websockets==15.0.1"]
 
 d = sys.argv[1]
 files = glob.glob(d + "/webworker-*.js")
